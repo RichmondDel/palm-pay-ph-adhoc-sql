@@ -39,7 +39,7 @@ SELECT order_no,
        city_name,
        dealer_state_name,
        GETDATE()
-FROM tb_bidata.dwd_ph_fenqi
+FROM Compile_Data
 WHERE mobile_no IS NOT NULL AND is_test_order = 0 AND country_code = 'PH'
 
 UNION ALL
@@ -53,7 +53,7 @@ SELECT order_no,
        city_name,
        dealer_state_name,
        GETDATE()
-FROM tb_bidata.dwd_ph_fenqi
+FROM Compile_Data
 WHERE agent_phone IS NOT NULL AND is_test_order = 0 AND country_code = 'PH'
 
 UNION ALL
@@ -67,7 +67,7 @@ SELECT order_no,
        city_name,
        dealer_state_name,
        GETDATE()
-FROM tb_bidata.dwd_ph_fenqi
+FROM Compile_Data
 WHERE dealer_phone IS NOT NULL AND is_test_order = 0 AND country_code = 'PH'
 
 UNION ALL
@@ -81,7 +81,7 @@ SELECT order_no,
        city_name,
        dealer_state_name,
        GETDATE()
-FROM tb_bidata.dwd_ph_fenqi
+FROM Compile_Data
 WHERE contact_infos IS NOT NULL
   AND GET_JSON_OBJECT(contact_infos, '$[0].mobileNo') IS NOT NULL
   AND is_test_order = 0
