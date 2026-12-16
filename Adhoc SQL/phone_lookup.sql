@@ -41,7 +41,7 @@ WITH checks AS (
         GET_JSON_OBJECT(contact_infos, '$[0].fullName')      AS contact_fullName,
         GET_JSON_OBJECT(contact_infos, '$[0].mobileNo')      AS contact_mobNo,
         audit_time
-    FROM tb_bidata.dwd_ph_fenqi
+    FROM Compile_Data
     WHERE
         (
               ('${lookup_type}' = 'phone' AND (
@@ -86,7 +86,7 @@ ORDER BY loan_date DESC;
 -- EXAMPLES
 --   Phone:     ${lookup_type} = 'phone'         , ${search_value} = '006309564014066'
 --   Order:     ${lookup_type} = 'order_no'      , ${search_value} = '26071637o20b4900'
---   Agent:     ${lookup_type} = 'agent_name'    , ${search_value} = 'John Michael Fesarillo'
+--   Agent:     ${lookup_type} = 'agent_name'    , ${search_value} = 'John Michael Diaz'
 --   Dealer:    ${lookup_type} = 'dealer_name'   , ${search_value} = 'Some Dealer'
 --   Customer:  ${lookup_type} = 'customer_name' , ${search_value} = 'Juan Dela Cruz'
 -- ============================================================
