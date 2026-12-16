@@ -14,8 +14,8 @@ WITH Daily_Application AS (
         COUNT(DISTINCT a.order_no) AS Total_Application_Processed,
         COUNT(DISTINCT CASE WHEN a.loan_status = '1' THEN a.order_no END) AS Approved_Application,
         COUNT(DISTINCT CASE WHEN a.loan_status = '0' THEN a.order_no END) AS Rejected_Application
-    FROM pb_ods_multination.ods_loan_data_bnpl_ph_offline_collect_data_df a
-    INNER JOIN tb_bidata.dwd_ph_fenqi c
+    FROM Loan_Data a
+    INNER JOIN Compile_Data c
         ON a.order_no = c.order_no
         AND c.is_test_order = 0
         AND c.country_code = 'PH'
