@@ -25,7 +25,7 @@ WITH latest_apps AS (
         COUNT(DISTINCT a.order_no) AS total_apps,
         MAX(a.gmt_created)         AS latest_application_time,
         MAX(a.loan_time)           AS latest_loan_time
-    FROM pb_ods_multination.ods_loan_data_bnpl_ph_offline_collect_data_df a
+    FROM Loan_Data a
     WHERE a.pt = TO_CHAR(CURRENT_DATE() - 1, 'yyyymmdd')
       AND a.shop_id IS NOT NULL
     GROUP BY a.shop_id
@@ -56,7 +56,7 @@ shop AS (
                 PARTITION BY shop_id
                 ORDER BY gmt_modified DESC
             ) AS rn
-        FROM pb_cdm.dim_dist_inst_partner_shop_df
+        FROM Shop_Data
         WHERE country_code = 'PH'
           AND is_test_shop = 0
     ) t
